@@ -5,7 +5,7 @@ branding:
   icon: git-branch
   color: purple
 
-# Input names are the ones the archfit App writes into its generated workflow.
+# The generated workflow uses these inputs. Keep their names stable.
 inputs:
   endpoint:
     description: >-
@@ -40,7 +40,7 @@ outputs:
     description: Status of the change (pass, fail or unknown); empty when nothing was checked.
     value: ${{ steps.run.outputs.verdict }}
   envelope-file:
-    description: The archfit.upload-envelope.v2 line, exactly as sent in the X-Archfit-Envelope header; empty when none was written.
+    description: Path to the archfit.upload-envelope.v2 file on the runner; empty when no envelope was written.
     value: ${{ steps.report.outputs.envelope-file }}
   app-status:
     description: HTTP status of the App's final answer, "000" when no answer arrived; empty when nothing was sent.
