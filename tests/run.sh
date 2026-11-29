@@ -777,16 +777,17 @@ expect "the error names the App's code" log_has "HTTP 400 envelope_invalid"
 expect "the error gives the recovery" log_has "action commit the App pins"
 expect_eq "app-answer" '{"error":"envelope_invalid"}' "$(out app-answer)"
 
+# shellcheck source=scripts/lib.sh
+source "$root/scripts/lib.sh"
 install_base=https://github.com/apps/archfit-review/installations/new
+begin "installation instructions use the configured environment"
+expect_eq "scoped production install" "Install the App: $install_base/permissions?suggested_target_id=123&repository_ids[]=456" "$(install_step https://app.coupling.dev 123 456)"
+expect_eq "production fallback" "Install the App: $install_base" "$(install_step https://app.coupling.dev 123 '')"
 run_url=https://github.com/acme/shop/actions/runs/17654321098
 for scenario in 'pull_request 123:456 https://github.com' 'pull_request 123:' \
 	'merge_group :456 https://github.com' 'push 123:456'; do
 	read -r event ids server_url <<<"$scenario"
 	IFS=: read -r owner_id repo_id <<<"$ids"
-	install_url=$install_base
-	if [[ -n $owner_id && -n $repo_id ]]; then
-		install_url="$install_base/permissions?suggested_target_id=123&repository_ids[]=456"
-	fi
 	begin "403 not_installed ($scenario): final, succeeds with an install notice"
 	case $event in
 	pull_request) on_pull_request "$f1" "$c2" ;;
@@ -801,16 +802,41 @@ for scenario in 'pull_request 123:456 https://github.com' 'pull_request 123:' \
 	expect_eq "app-answer" '{"error":"not_installed"}' "$(out app-answer)"
 	expect "the notice says the App is not installed" log_has "::notice::the App is not installed"
 	case "$event:$server_url" in
-	pull_request:) next="After you install it, the App checks this pull request again." ;;
-	pull_request:*) next="After you install it, the App checks this pull request again. If no archfit/gate check appears within a minute, re-run this job: $run_url" ;;
+	pull_request:*)
+		next="This job did not publish a result. The App checks pull requests into the default branch. After installation, open this pull request. If the result is absent or the App reports a missing upload, open its Archfit run for the current head. Choose Re-run all jobs. If GitHub no longer permits a rerun, push a new commit to this branch."
+		[[ -z $server_url ]] || next+=" Use this run only if it is still current: $run_url"
+		;;
 	*:) next="After you install it, re-run this job." ;;
 	*) next="After you install it, re-run this job: $run_url" ;;
 	esac
 	expected_summary="archfit: the App did not receive this result: it is not installed on this repository.
-Install the App: $install_url
+Use the install link in the setup pull request for this App. If there is no link, ask the endpoint administrator.
 $next"
 	expect_eq "exact installation summary" "$expected_summary" "$(sed -n '/^archfit: the App did not receive this result:/,$p' "$GITHUB_STEP_SUMMARY")"
 done
+
+# Redirect only the production upload URL to the local fixture. Refuse every non-local connection.
+begin "production report selects the installation for the job's owner and repository IDs"
+on_pull_request "$f1" "$c2"
+start_app '[{"status":403,"body":{"error":"not_installed"}}]'
+export TEST_APP_URL=$ARCHFIT_ENDPOINT TEST_CURL
+TEST_CURL=$(command -v curl)
+mkdir "$case_dir/transport"
+cat >"$case_dir/transport/curl" <<'CURL'
+#!/usr/bin/env bash
+set -eu
+url=${!#}
+case $url in
+https://app.coupling.dev/*) url="$TEST_APP_URL/${url#https://app.coupling.dev/}" ;;
+"$TEST_APP_URL"/*) ;;
+*) exit 2 ;;
+esac
+exec "$TEST_CURL" "${@:1:$#-1}" "$url"
+CURL
+chmod +x "$case_dir/transport/curl"
+PATH="$case_dir/transport:$PATH" ARCHFIT_ENDPOINT=https://app.coupling.dev GITHUB_REPOSITORY_OWNER_ID=789 GITHUB_REPOSITORY_ID=321 run_action "$origin"
+expect_eq "production report completed" 0 "$action_rc"
+expect "report links the correct owner and repository" summary_has "Install the App: $install_base/permissions?suggested_target_id=789&repository_ids[]=321"
 
 for message in absent X; do
 	begin "403 installation_not_approved ($message): succeeds with beta notice"

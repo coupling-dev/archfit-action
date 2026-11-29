@@ -62,3 +62,17 @@ require() {
 		command -v "$tool" >/dev/null 2>&1 || die "$tool is required and was not found on PATH"
 	done
 }
+
+# Only the production endpoint identifies the production GitHub App. For another
+# installation the matching CLI supplies its own App link; do not guess a slug.
+install_step() {
+	if [[ $1 != https://app.coupling.dev ]]; then
+		printf '%s' 'Use the install link in the setup pull request for this App. If there is no link, ask the endpoint administrator.'
+		return
+	fi
+	local url=https://github.com/apps/archfit-review/installations/new
+	if [[ $2 =~ ^[0-9]+$ && $3 =~ ^[0-9]+$ ]]; then
+		url+="/permissions?suggested_target_id=$2&repository_ids[]=$3"
+	fi
+	printf 'Install the App: %s' "$url"
+}
