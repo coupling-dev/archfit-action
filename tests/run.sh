@@ -803,7 +803,7 @@ for scenario in 'pull_request 123:456 https://github.com' 'pull_request 123:' \
 	expect "the notice says the App is not installed" log_has "::notice::the App is not installed"
 	case "$event:$server_url" in
 	pull_request:*)
-		next="This job did not publish a result. After installation, look for the App result on the current commit. If the result is absent or the App reports a missing upload, choose Re-run all jobs on the latest Archfit run for that commit."
+		next="This job did not publish a result. The App checks pull requests into the default branch. After installation, open this pull request. If the result is absent or the App reports a missing upload, open its Archfit run for the current head. Choose Re-run all jobs. If GitHub no longer permits a rerun, push a new commit to this branch."
 		[[ -z $server_url ]] || next+=" Use this run only if it is still current: $run_url"
 		;;
 	*:) next="After you install it, re-run this job." ;;

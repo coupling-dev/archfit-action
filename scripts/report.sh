@@ -189,7 +189,7 @@ if [[ $status == 403 ]] && jq -e --arg code "$APP_NOT_INSTALLED" '.error == $cod
 		run_url="$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID"
 	fi
 	if [[ $(fact event) == pull_request ]]; then
-		next="This job did not publish a result. After installation, look for the App result on the current commit. If the result is absent or the App reports a missing upload, choose Re-run all jobs on the latest Archfit run for that commit."
+		next="This job did not publish a result. The App checks pull requests into the default branch. After installation, open this pull request. If the result is absent or the App reports a missing upload, open its Archfit run for the current head. Choose Re-run all jobs. If GitHub no longer permits a rerun, push a new commit to this branch."
 		if [[ -n $run_url ]]; then
 			next+=" Use this run only if it is still current: $run_url"
 		fi

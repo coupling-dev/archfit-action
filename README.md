@@ -88,7 +88,7 @@ protection. Check the App's setup guidance for its availability.
 - If the App refuses the upload because it is not installed on this repository,
   the job succeeds with a notice. For a custom endpoint, use the install link in the matching setup pull request. If there is no link, ask the endpoint administrator.
   A pending `archfit/gate` check can appear before upload. After installation, look for the result on the current commit.
-  If no result appears, or the check reports a missing upload, choose **Re-run all jobs** on the latest Archfit run for that commit.
+  The App checks pull requests into the default branch. If the result is absent or the check reports a missing upload, open the affected pull request. Select its Archfit run for the current head and choose **Re-run all jobs**. If GitHub no longer permits a rerun, push a new commit to the pull request branch.
   A green Actions job is not approval to merge.
 - If the account is not admitted to the closed beta, the job succeeds with a notice and the summary explains how to request access.
 - It checks the image version and platform before analysis. It does not forward
