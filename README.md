@@ -15,7 +15,7 @@ check and request work. To try the full route on a pull request, follow
 
 ## Workflow
 
-The App can prepare the workflow; `archfit init` does not write it. Place it at
+Use `archfit setup` for pull request checks. With no policy, the first run prepares local files for review; running setup again publishes the setup branch. You do not need `archfit init` first: `init` alone is for local use and writes no workflow. For manual configuration, place the workflow at
 `.github/workflows/archfit.yaml` so the App can identify it:
 
 ```yaml
@@ -86,9 +86,10 @@ protection. Check the App's setup guidance for its availability.
   check. A successful upload is not necessarily a passing check. The engine
   statuses are `pass`, `fail`, and `unknown`; the App can also show `waiting`.
 - If the App refuses the upload because it is not installed on this repository,
-  the job succeeds with a notice and the job summary links to installation
-  (GitHub Actions has no neutral job conclusion). The App's `archfit/gate`
-  check appears after installation.
+  the job succeeds with a notice. For a custom endpoint, use the install link in the matching setup pull request. If there is no link, ask the endpoint administrator.
+  A pending `archfit/gate` check can appear before upload. After installation, look for the result on the current commit.
+  If no result appears, or the check reports a missing upload, choose **Re-run all jobs** on the latest Archfit run for that commit.
+  A green Actions job is not approval to merge.
 - If the account is not admitted to the closed beta, the job succeeds with a notice and the summary explains how to request access.
 - It checks the image version and platform before analysis. It does not forward
   credentials to the container. The checkout's `.git` and target policy copy are
