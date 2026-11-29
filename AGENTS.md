@@ -80,7 +80,7 @@ Use the [README](README.md) for workflow configuration, inputs, outputs, and rec
   `workflow_dispatch`) is refused in `prepare.sh` before the checkout. `merge_group` only
   with action `checks_requested` and `base_ref` = the default branch.
 - **Without an endpoint the job is the gate.** Nothing is sent; only `pass` passes, and
-  `fail` or `unknown` fails the job.
+  `fail`, `unknown`, or no policy fails the job.
 - **The endpoint is https and exact.** No trailing slash (it is also the OIDC audience);
   plain http only for 127.0.0.1/localhost. App answer fields are printed only when they
   match their documented shape.

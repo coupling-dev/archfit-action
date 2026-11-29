@@ -35,7 +35,10 @@ result_status=$(fact status)
 payload=$(fact payload_file)
 fork=$(fact fork)
 
-[[ -n $payload ]] || exit 0 # nothing was checked; run.sh said why
+if [[ -z $payload ]]; then
+	[[ -n $endpoint ]] || die "no policy was checked. Add .archfit.yaml before using this job as a gate."
+	exit 0 # App setup can start before the first policy exists.
+fi
 [[ -f $payload ]] || die "result $payload is missing"
 
 # envelope prints the 15 keys of archfit.upload-envelope.v2 on one line, typed as the App

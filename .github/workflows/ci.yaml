@@ -78,10 +78,12 @@ jobs:
           persist-credentials: false
       # No engine inputs: the consumer form, with the engine this release pins.
       - id: archfit
+        continue-on-error: true # The next step requires this failure.
         uses: ./
-      - name: Nothing was measured or sent
+      - name: No policy fails without a verdict or upload
         env:
+          OUTCOME: ${{ steps.archfit.outcome }}
           VERDICT: ${{ steps.archfit.outputs.verdict }}
           ENVELOPE: ${{ steps.archfit.outputs.envelope-file }}
           APP_STATUS: ${{ steps.archfit.outputs.app-status }}
-        run: test -z "$VERDICT$ENVELOPE$APP_STATUS"
+        run: test "$OUTCOME" = failure && test -z "$VERDICT$ENVELOPE$APP_STATUS"
