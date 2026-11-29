@@ -44,7 +44,7 @@ Pin the full commit SHA that your App accepts. The example uses the released `v0
 
 The Action accepts `pull_request`, branch `push`, and `merge_group` (`checks_requested` against the default branch). It refuses other events, including `pull_request_target` and `workflow_dispatch`. The App's pull request check applies to pull requests into the default branch.
 
-Each run fetches the target branch again. The engine checks the pull request head, pushed commit, or merge group commit against the target policy. A feature branch cannot authorize its own policy change. If the change deletes the policy, the result is `unknown`. If neither side contains a policy, the Action skips the check.
+Each run fetches the target branch again. The engine checks the pull request head, pushed commit, or merge group commit against the target policy. A feature branch cannot authorize its own policy change. If the change deletes the policy, the result is `unknown`. If neither side contains a policy, the Action has no verdict. An App-connected job can finish without uploading. A standalone job fails.
 
 The container receives no GitHub credentials. The Action saves `archfit-result` before upload. Fork pull requests keep the artifact but cannot upload to the App. The App verifies the upload against its manifest and GitHub data; the envelope alone is not an attestation.
 
@@ -52,7 +52,7 @@ The container receives no GitHub credentials. The Action saves `archfit-result` 
 
 **With an endpoint:** read the App check for the current commit. The job summary reports whether the App received the result. The engine reports `pass`, `fail`, or `unknown`; the App can also report `waiting` while an owner answers.
 
-**Without an endpoint:** the Action sends nothing. If the engine returns `fail` or `unknown`, the job fails. This mode does not produce an App check.
+**Without an endpoint:** the Action sends nothing. Only a passing verdict succeeds. This mode does not produce an App check.
 
 | Job summary or check | Next action |
 | --- | --- |
