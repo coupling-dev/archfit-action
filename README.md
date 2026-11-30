@@ -27,12 +27,12 @@ jobs:
   archfit:
     runs-on: ubuntu-latest
     steps:
-      - uses: coupling-dev/archfit-action@69fda69b0484b284cc75917026a0ef13f3ae27d8 # v0.10.0
+      - uses: coupling-dev/archfit-action@6269d23e84f66aab36681b5dd8a5ec2ca793e623 # v0.10.1
         with:
           endpoint: https://app.coupling.dev
 ```
 
-Pin the full commit SHA that your App accepts. The example uses the released `v0.10.0` commit. Before an upgrade, verify that the App manifest lists the new Action commit and engine image digests. Do not substitute a moving branch or an image tag.
+Pin the full commit SHA that your App accepts. The example uses the released `v0.10.1` commit. Before an upgrade, verify that the App manifest lists the new Action commit and engine image digests. Do not substitute a moving branch or an image tag.
 
 | Input | When to use it |
 | --- | --- |
@@ -43,7 +43,7 @@ Pin the full commit SHA that your App accepts. The example uses the released `v0
 To find the commit for the release tag, run:
 
 ```sh
-git ls-remote https://github.com/coupling-dev/archfit-action.git 'refs/tags/v0.10.0' 'refs/tags/v0.10.0^{}'
+git ls-remote https://github.com/coupling-dev/archfit-action.git 'refs/tags/v0.10.1' 'refs/tags/v0.10.1^{}'
 ```
 
 For an annotated tag, use the SHA on the line ending in `^{}`. That line names the commit, not the tag object.
