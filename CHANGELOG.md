@@ -1,5 +1,10 @@
 # Changelog
 
+## v0.10.1
+
+- Pin engine `v0.10.1` by its published digest for each platform.
+- Refresh the conformance fixtures from the released image. The Action inputs and upload envelope are unchanged.
+
 ## v0.10.0
 
 - Pin engine `v0.10.0` by the published image digest for each platform.
