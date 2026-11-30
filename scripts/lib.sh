@@ -5,11 +5,11 @@
 # The engine image. The image-digest input selects the build inside it.
 readonly ENGINE_IMAGE_REPO=ghcr.io/coupling-dev/archfit
 # The only engine release this action runs (the App's manifest names its image digests).
-readonly SUPPORTED_ENGINE_VERSION=v0.9.0
+readonly SUPPORTED_ENGINE_VERSION=v0.10.0
 # Its per-platform manifest digests, used when the workflow names no image-digest. The
 # multi-arch index digest is never used: the App's manifest lists one digest per platform.
-readonly ENGINE_DIGEST_AMD64=sha256:e841f7b519e5d4a787407887f784f121dff9801c25d0bc892695d783d7805db4
-readonly ENGINE_DIGEST_ARM64=sha256:3e8739e40375e711f3cecd2d44f2dad60b05b94602479d0aff5a598e1adeed9f
+readonly ENGINE_DIGEST_AMD64=sha256:77bb7ce757bacfdf1f1ce1e8ebc08e4d19717f444c8ff0ab8d682bed782152fb
+readonly ENGINE_DIGEST_ARM64=sha256:1cad0340b85d52a5b7e6d28df1731905e753f79e16f59e4206dff5060efd82a1
 # The engine result contract this action carries (`archfit check --format json`).
 readonly RESULT_SCHEMA=archfit.result.v1
 

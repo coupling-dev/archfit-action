@@ -206,7 +206,7 @@ for old in \
 	name_case "$old"
 	expect "refuses: $old" guard_refuses
 done
-name_case "uses: coupling-dev/archfit-action@$f1 # v0.9.0 by $old_owner"
+name_case "uses: coupling-dev/archfit-action@$f1 # $ENGINE_VERSION by $old_owner"
 expect "accepts the new names and a login" guard
 mkdir -p "$tmp/not-a-repo"
 expect "fails outside a git repository" bash -c '! (cd "$1" && bash "$2/scripts/check-names.sh") >/dev/null 2>&1' _ "$tmp/not-a-repo" "$root"
@@ -945,7 +945,7 @@ expect "the error names the permission" log_has "id-token: write"
 
 # --- Engine identity: the one engine this release pins --------------------------------
 
-for unsupported in v4.0.0 v5.0.0 v0.9.0-rc.1; do
+for unsupported in v4.0.0 v5.0.0 v0.9.0 "${ENGINE_VERSION}-rc.1"; do
 	begin "engine $unsupported is refused before the checkout"
 	on_push "$c2"
 	export ARCHFIT_ENGINE_VERSION=$unsupported
@@ -958,7 +958,7 @@ done
 
 begin "an image tag is refused before any work"
 on_push "$c2"
-export ARCHFIT_IMAGE_DIGEST=v0.9.0
+export ARCHFIT_IMAGE_DIGEST=$ENGINE_VERSION
 run_action "$origin"
 expect_eq "the action fails" 1 "$action_rc"
 expect "the error refuses tags" log_has "tags are refused"

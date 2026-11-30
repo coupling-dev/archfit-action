@@ -1,5 +1,12 @@
 # Changelog
 
+## v0.10.0
+
+- Pin engine `v0.10.0` by the published image digest for each platform.
+- Explain how to install the correct App and rerun the check for the current pull request commit.
+- Fail standalone jobs when there is no policy to check. App-connected setup can still complete without an upload before the first policy exists.
+- Before updating a workflow, make sure that the deployed App accepts the new Action commit and engine digests.
+
 ## v0.9.0 — 2026-11-21
 
 ### Changed
