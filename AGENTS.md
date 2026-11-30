@@ -4,7 +4,7 @@ Composite GitHub Action that runs the pinned archfit engine image in the caller'
 runner and sends the result to the archfit App. It checks out the change, reads the
 policy from the target branch's tip, runs the image once, writes the envelope and uploads.
 
-Use the [README](README.md) for workflow configuration, inputs, outputs, and recovery. This repository owns the execution and upload adapter. The engine owns the CLI and result contract. The App owns the upload envelope, approvals, and GitHub feedback. Do not duplicate those guides here.
+Use the [documentation index](docs/README.md) for workflow configuration, inputs, outputs, and recovery. This repository owns the execution and upload adapter. The engine owns the CLI and result contract. The App owns the upload envelope, approvals, and GitHub feedback. Do not duplicate those guides here.
 
 ## Layout
 
