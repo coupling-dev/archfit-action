@@ -1,5 +1,12 @@
 # Changelog
 
+## v0.10.2
+
+- Pin engine `v0.10.2` by its published digest for each platform.
+- Refresh the conformance fixtures from the released image.
+- Explain the first policy, fork pull requests and how to choose a tag in the documentation (pull request 20).
+- The Action inputs and the upload envelope are unchanged.
+
 ## v0.10.1
 
 - Pin engine `v0.10.1` by its published digest for each platform.
