@@ -1,24 +1,24 @@
 # Fixture provenance
 
-These files are the unchanged results emitted by the archfit `v0.10.1` image, source
-commit `3e0356f306e531e0b1bd3c88c00dd328f5b032ac`, published by
-[release run 46403013400](https://github.com/coupling-dev/archfit/actions/runs/46403013400).
-The image is `ghcr.io/coupling-dev/archfit:v0.10.1`, pinned in `scripts/lib.sh` by its
+These files are the unchanged results emitted by the archfit `v0.10.2` image, source
+commit `27c46a75f8441a0f52f368f79ecf6432fbc358df`, published by
+[release run 46606411192](https://github.com/coupling-dev/archfit/actions/runs/46606411192).
+The image is `ghcr.io/coupling-dev/archfit:v0.10.2`, pinned in `scripts/lib.sh` by its
 per-platform digests:
 
-- `linux/amd64` `sha256:f447a5214b2dd2ebcff141e77f6cf2f78349c876251c7355a78fc9fd1aaa4106`
-- `linux/arm64` `sha256:45f679b22514dd4c39fe24df5b8cfbf12d9a37e79d336c32aeb5335976e1de9e`
+- `linux/amd64` `sha256:883476e2dd6bef460171f5c75519e2248f8e4cc882454eaf2816145fe58b1fd9`
+- `linux/arm64` `sha256:e958fcd341da5c679df27a1ea0d5c244adfbba6981c90b3850f5c1705001d292`
 
 They were captured from the `linux/arm64` image with
 `RUNNER_ARCH=ARM64 ARCHFIT_FIXTURES_OUT=<dir> bash tests/engine-smoke.sh`, which builds
 the scratch repositories and writes these five scenarios. Each result names engine
-`0.10.1`. The `Pinned engine image` CI jobs run the same scenarios on both platforms and
+`0.10.2`. The `Pinned engine image` CI jobs run the same scenarios on both platforms and
 upload what they capture as `engine-fixtures-amd64` and `engine-fixtures-arm64`.
 
 | File | SHA-256 |
 | --- | --- |
-| `result/eol-differs.json` | `ebecd48ccb981a219a9e8a10dc31bee5aecaf1f54cbde7073c345c7a96ce2354` |
-| `result/fail.json` | `9efa7bf3b66086aed52848cc8b26f646befa66d704a73e80149d68c73dfa2e45` |
-| `result/pass.json` | `d95be997170988b3a0b199c2854ffef268439b3ab13343938ec0579ff96f9cc6` |
-| `result/policy-differs.json` | `6a101a6b0fdc82dc790bb0d163a7eab7e7c6fdac8e0341b7eb8d65deb1db40f3` |
-| `result/push-at-tip.json` | `1666289885020b5d3701ab7ae1df738fd4aa300c8bfce43dd57854bf8adac6da` |
+| `result/eol-differs.json` | `f2f886a6f3d7ea07812f733c11dd3c38d43b399ac16fcffcf974d1ee7edd36ab` |
+| `result/fail.json` | `8f4738571eb16013a929838791e8516438c880cc0d309cab5727c419d99bb4f7` |
+| `result/pass.json` | `586c36c90f38116603cbb058ceab9807cbb0780fa4882fbe1ee6fb564958576d` |
+| `result/policy-differs.json` | `60e315af19ef2083968b5f283135d168f862430aa8f705545ad2ceeda8248218` |
+| `result/push-at-tip.json` | `dd6df059f7649d36725d3803270fe0c62cc6ae381cdd9cc73f9ba98faa9bf143` |

@@ -49,8 +49,8 @@
     "protected": false,
     "differs": false
   },
-  "base": "0ba5306ea8f9d03f7a14b2102fa99cfdf37842ca",
-  "head": "a6eb8369cf8c29e2325e43d18fe59bee0f8f1c91",
-  "date": "2026-11-30",
-  "engine": "0.10.1"
+  "base": "f4cb45bc1661a6fc048ae7cac9e267c0075c16fa",
+  "head": "2d4ad5e20d038ef878a5e04ab809d8939b016736",
+  "date": "2026-12-01",
+  "engine": "0.10.2"
 }
