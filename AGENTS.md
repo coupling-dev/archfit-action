@@ -39,7 +39,8 @@ Use the [documentation index](docs/README.md) for workflow configuration, inputs
   checked at the event's `merge_group.head_sha` (= `GITHUB_SHA`, and `GITHUB_REF` =
   `head_ref`, else refused before checkout); the event's `base_sha` must be an ancestor
   of it and of the fetched default branch. The queue branch name is never parsed.
-- **The policy comes only from the target tip** (design 9.1). The target tip is
+- **The policy comes only from the target tip** (design 9.1), except for a first policy
+  (see the first-policy sub-bullet below). The target tip is
   `refs/remotes/origin/<branch>` as `actions/checkout` (fetch-depth 0) fetched it in this
   run: the pull request's `base.ref`, the pushed branch, or the default branch for a merge
   group. A re-run fetches again, so it reads the tip as it is then (design 10.5). The
@@ -51,6 +52,10 @@ Use the [documentation index](docs/README.md) for workflow configuration, inputs
     no `--policy`: the engine compares the checkout's file with the tip's, and a difference
     is `unknown`. So a push at the tip of a repository whose `.gitattributes` converts
     `.archfit.yaml` is `unknown`: the engine compares working-tree bytes with the blob.
+  - When the change adds `.archfit.yaml` and the target tip has none (a first policy),
+    `select_policy` chooses the checkout file, so there is no `--policy`. The engine judges
+    with the policy of the change. This is not an owner approval: the App approves the first
+    policy in a separate step.
   - When the analysed commit deletes the root policy, the Action emits an `unknown`
     result naming the missing policy, with the target blob's digest, without running the
     engine. The CLI treats a missing policy as a usage error, not a change verdict.

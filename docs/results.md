@@ -3,14 +3,27 @@
 | Workflow mode | Where to read the verdict |
 | --- | --- |
 | No endpoint | Read the Actions job. Only `pass` makes the job succeed. |
-| With an endpoint | Read `archfit/gate` from the App on the current commit. The job summary shows the check result on the runner and the upload status, when available. |
+| With an endpoint | Read `archfit/gate` from the App on the current commit. The job summary shows the check result on the runner and the upload status, when available. For a fork pull request, see [Fork pull requests](#fork-pull-requests). |
 
 Download `archfit-result` from the Actions run to read the Engine record when one exists.
 If the change deletes the policy, the result is `unknown`.
 If neither side has a policy, there is no verdict. A standalone job fails. A job with an endpoint can finish without an upload.
-Fork pull requests with an engine result keep the artifact but do not send the result to the App.
+For the policy that each change uses, see [Policy used by the check](architecture.md#policy-used-by-the-check).
 
 See the [Engine result reference](https://github.com/coupling-dev/archfit/blob/main/docs/results.md) for result fields and the [App guide](https://github.com/coupling-dev/archfit-app/blob/main/docs/user-guide.md#pull-request-and-comment) for GitHub check states.
+
+## Fork pull requests
+
+The Action checks a fork pull request but never sends its result to the App. The job log, the job summary, and the `archfit-result` artifact hold the result.
+
+| Workflow mode | Job result for a fork pull request |
+| --- | --- |
+| No endpoint | The job is the gate. A `fail` or `unknown` result fails the job. |
+| With an endpoint | The job succeeds for every status, including `fail` and `unknown`. The Action sends nothing. |
+
+A green job on a fork pull request with an endpoint does not mean `pass`. Read the `Status` line in the job summary, or download `archfit-result` and read `status`.
+To get a gated `archfit/gate` check, push the reviewed branch to the base repository and open the pull request from it.
+See the [App guide](https://github.com/coupling-dev/archfit-app/blob/main/docs/user-guide.md#pull-request-and-comment) for GitHub check states.
 
 ## Troubleshoot an upload
 

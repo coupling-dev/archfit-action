@@ -705,6 +705,33 @@ expect "the notice explains forks" log_has "fork pull request"
 expect "the envelope is still written and valid" valid_envelope "$(out envelope-file)" "$(out payload-file)"
 expect_eq "the result is still kept" archfit-result "$(out artifact-name)"
 
+# A green job on a fork pull request with an endpoint is not a pass: docs/results.md.
+for case in "fail fail" "policy-differs unknown"; do
+	read -r fixture verdict <<<"$case"
+	begin "fork pull request with an endpoint, $verdict result: the job passes, nothing is sent"
+	on_pull_request "$f1" "$c2" someone/shop
+	export FAKE_RESULT=$results/$fixture.json
+	start_app "[$ok_answer]"
+	run_action "$origin"
+	expect_eq "the action succeeds" 0 "$action_rc"
+	expect_eq "the verdict is the engine's" "$verdict" "$(out verdict)"
+	expect_eq "no upload" 0 "$(requests upload)"
+	expect_eq "no token requested" 0 "$(requests token)"
+	expect_eq "the artifact is the engine's result" archfit-result "$(out artifact-name)"
+	expect "the artifact holds the result bytes" cmp -s "$(out payload-file)" "$results/$fixture.json"
+	expect "the step summary names the status" summary_has "- Status: $verdict"
+	expect "the log names the status" log_has "status=$verdict"
+
+	begin "fork pull request without an endpoint, $verdict result: the job fails"
+	on_pull_request "$f1" "$c2" someone/shop
+	export FAKE_RESULT=$results/$fixture.json
+	run_action "$origin"
+	expect_eq "the action fails" 1 "$action_rc"
+	expect_eq "the verdict is the engine's" "$verdict" "$(out verdict)"
+	expect "the error says the job is the gate" log_has "Without an App endpoint this job is the gate"
+	expect_eq "the artifact is the engine's result" archfit-result "$(out artifact-name)"
+done
+
 # --- Transport ------------------------------------------------------------------------
 
 begin "503 with Retry-After: retried with a fresh token"
