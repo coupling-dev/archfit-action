@@ -51,6 +51,10 @@ Use the [documentation index](docs/README.md) for workflow configuration, inputs
     no `--policy`: the engine compares the checkout's file with the tip's, and a difference
     is `unknown`. So a push at the tip of a repository whose `.gitattributes` converts
     `.archfit.yaml` is `unknown`: the engine compares working-tree bytes with the blob.
+  - When the change adds `.archfit.yaml` and the target tip has none (a first policy),
+    `select_policy` chooses the checkout file, so there is no `--policy`. The engine judges
+    with the policy of the change. This is not an owner approval: the App approves the first
+    policy in a separate step.
   - When the analysed commit deletes the root policy, the Action emits an `unknown`
     result naming the missing policy, with the target blob's digest, without running the
     engine. The CLI treats a missing policy as a usage error, not a change verdict.

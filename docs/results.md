@@ -3,7 +3,7 @@
 | Workflow mode | Where to read the verdict |
 | --- | --- |
 | No endpoint | Read the Actions job. Only `pass` makes the job succeed. |
-| With an endpoint | Read `archfit/gate` from the App on the current commit. The job summary shows the check result on the runner and the upload status, when available. |
+| With an endpoint | Read `archfit/gate` from the App on the current commit. The job summary shows the check result on the runner and the upload status, when available. For a fork pull request, see [Fork pull requests](#fork-pull-requests). |
 
 Download `archfit-result` from the Actions run to read the Engine record when one exists.
 If the change deletes the policy, the result is `unknown`.

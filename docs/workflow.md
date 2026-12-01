@@ -61,7 +61,7 @@ The Action sends no result for a fork pull request. See [Fork pull requests](res
 Use the full commit SHA, not a branch name or a tag.
 If you use the App, make sure that the deployed App accepts the new Action commit and engine image digest before you update.
 The `archfit setup` command writes the pin for you.
-To find the pin by hand, choose a release on the [releases page](https://github.com/coupling-dev/archfit-action/releases). A release cannot contain its own commit SHA, so this guide names no release.
+To find the pin by hand, choose a tag on the [tags page](https://github.com/coupling-dev/archfit-action/tags). A tag cannot contain its own commit SHA, so this guide names no tag.
 Run this command with the tag in place of `vX.Y.Z`:
 
 ```sh
@@ -69,4 +69,5 @@ git ls-remote https://github.com/coupling-dev/archfit-action.git 'refs/tags/vX.Y
 ```
 
 For an annotated tag, use the SHA on the line ending in `^{}`. That line names the commit, not the tag object.
+If you use the App, choose a commit that the [App manifest](https://github.com/coupling-dev/archfit-app/blob/main/internal/wire/manifest/manifest4.json) lists in `action_commits`.
 Write the tag after the SHA in a comment, as the example does.
