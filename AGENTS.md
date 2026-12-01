@@ -39,7 +39,8 @@ Use the [documentation index](docs/README.md) for workflow configuration, inputs
   checked at the event's `merge_group.head_sha` (= `GITHUB_SHA`, and `GITHUB_REF` =
   `head_ref`, else refused before checkout); the event's `base_sha` must be an ancestor
   of it and of the fetched default branch. The queue branch name is never parsed.
-- **The policy comes only from the target tip** (design 9.1). The target tip is
+- **The policy comes only from the target tip** (design 9.1), except for a first policy
+  (see the first-policy sub-bullet below). The target tip is
   `refs/remotes/origin/<branch>` as `actions/checkout` (fetch-depth 0) fetched it in this
   run: the pull request's `base.ref`, the pushed branch, or the default branch for a merge
   group. A re-run fetches again, so it reads the tip as it is then (design 10.5). The

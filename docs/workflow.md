@@ -69,5 +69,5 @@ git ls-remote https://github.com/coupling-dev/archfit-action.git 'refs/tags/vX.Y
 ```
 
 For an annotated tag, use the SHA on the line ending in `^{}`. That line names the commit, not the tag object.
-If you use the App, choose a commit that the [App manifest](https://github.com/coupling-dev/archfit-app/blob/main/internal/wire/manifest/manifest4.json) lists in `action_commits`.
 Write the tag after the SHA in a comment, as the example does.
+If you use the App, choose a commit that the [App manifest](https://github.com/coupling-dev/archfit-app/blob/main/internal/wire/manifest/manifest4.json) lists in `action_commits`.
