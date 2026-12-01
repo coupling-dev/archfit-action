@@ -19,6 +19,7 @@ flowchart TD
 
 Without an `endpoint`, the job fails unless the result is `pass`.
 With an `endpoint`, the Action sends eligible results to the App. A green job does not mean that the architecture check passed.
+A fork pull request is not eligible. See [Fork pull requests](docs/results.md#fork-pull-requests).
 
 ## Workflow
 
