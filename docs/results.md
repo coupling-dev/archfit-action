@@ -10,7 +10,7 @@ If the change deletes the policy, the result is `unknown`.
 If neither side has a policy, there is no verdict. A standalone job fails. A job with an endpoint can finish without an upload.
 For the policy that each change uses, see [Policy used by the check](architecture.md#policy-used-by-the-check).
 
-See the [Engine result reference](https://github.com/coupling-dev/archfit/blob/main/docs/results.md) for result fields and the [App guide](https://github.com/coupling-dev/archfit-app/blob/main/docs/user-guide.md#pull-request-and-comment) for GitHub check states.
+See the [Engine result guide](https://github.com/coupling-dev/archfit/blob/main/docs/user-guide.md#read-the-result) for result fields and the [App guide](https://github.com/coupling-dev/archfit-app/blob/main/docs/user-guide.md#pull-request-and-comment) for GitHub check states.
 
 ## Fork pull requests
 

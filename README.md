@@ -24,6 +24,6 @@ A fork pull request is not eligible. See [Fork pull requests](docs/results.md#fo
 ## Workflow
 
 Use the [standalone example](docs/workflow.md#standalone-check) to start without an App installation.
-For an App-connected trial, use the [first pull request walkthrough](https://github.com/coupling-dev/archfit/blob/main/docs/try-it-on-your-pull-request.md).
+For an App-connected trial, use the [first pull request walkthrough](https://github.com/coupling-dev/archfit/blob/main/docs/user-guide.md#check-pull-requests-on-github).
 
 [Archfit CLI](https://github.com/coupling-dev/archfit) · [Archfit App](https://github.com/coupling-dev/archfit-app) · [Changelog](CHANGELOG.md)

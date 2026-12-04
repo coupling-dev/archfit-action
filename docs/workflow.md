@@ -1,6 +1,6 @@
 # Configure the workflow
 
-Use the [first pull request walkthrough](https://github.com/coupling-dev/archfit/blob/main/docs/try-it-on-your-pull-request.md) to generate the workflow and policy with `archfit setup`.
+Use the [first pull request walkthrough](https://github.com/coupling-dev/archfit/blob/main/docs/user-guide.md#check-pull-requests-on-github) to generate the workflow and policy with `archfit setup`.
 To configure the workflow by hand, use the example in this guide.
 
 ## Standalone check
