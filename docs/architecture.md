@@ -20,13 +20,13 @@ The Action selects the policy from the change and from the target branch tip.
 | Deletes `.archfit.yaml` | None. The Action does not run the Engine. | `unknown` |
 | Has no policy on the target tip or in the change | None. The Action does not run the Engine. | No result |
 
-A result in the table can also be `unknown` for another cause, such as a base, tool, or import problem. See the [Engine result reference](https://github.com/coupling-dev/archfit/blob/main/docs/results.md).
+A result in the table can also be `unknown` for another cause, such as a base, tool, or import problem. See the [Engine statuses](https://github.com/coupling-dev/archfit/blob/main/docs/user-guide.md#statuses).
 
 An edit to an existing policy cannot pass on the feature branch. The Engine reports `unknown` until the target has the same file.
 
 For a first policy, the target has no policy to compare with. The Engine judges the code with the policy that the change adds. This result is not an owner approval.
 With the App, a repository administrator who is named as an owner approves the first policy in a separate step. See [Answer a request](https://github.com/coupling-dev/archfit-app/blob/main/docs/user-guide.md#answer-a-request).
 
-The Action does not pass GitHub credentials to the Engine container. The checkout can still contain code that analyzer tools execute. See the [Engine trust limits](https://github.com/coupling-dev/archfit/blob/main/docs/evidence.md#analyzer-trust-boundary).
+The Action does not pass GitHub credentials to the Engine container. The checkout can still contain code that analyzer tools execute. See the [Engine trust limits](https://github.com/coupling-dev/archfit/blob/main/docs/languages.md#analyzer-trust-boundary).
 
 For implementation boundaries and tests, see [the contributor instructions](../AGENTS.md).
