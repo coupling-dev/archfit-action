@@ -8,6 +8,12 @@
 Download `archfit-result` from the Actions run to read the Engine record when one exists.
 If the change deletes the policy, the result is `unknown`.
 If neither side has a policy, there is no verdict. A standalone job fails. A job with an endpoint can finish without an upload.
+
+## Standalone job on the setup pull request
+
+The setup pull request adds `.archfit.yaml` to a target branch that has none. The job checks it with that first policy. This result is not an owner approval.
+The job succeeds on `pass`. It fails on `fail` and on `unknown`. The job summary shows the checked commit, the target, the Engine, and the status.
+If the pull request adds no policy, the job logs a notice, writes no job summary, and fails.
 For the policy that each change uses, see [Policy used by the check](architecture.md#policy-used-by-the-check).
 
 See the [Engine result guide](https://github.com/coupling-dev/archfit/blob/main/docs/user-guide.md#read-the-result) for result fields and the [App guide](https://github.com/coupling-dev/archfit-app/blob/main/docs/user-guide.md#pull-request-and-comment) for GitHub check states.
@@ -32,7 +38,7 @@ See the [App guide](https://github.com/coupling-dev/archfit-app/blob/main/docs/u
 | App not installed | Install the App for this repository. For a custom endpoint, use the link in its matching setup pull request. If that link is unavailable, ask the endpoint administrator. |
 | Account not admitted to the beta | Use the access request link in the summary. Another workflow run cannot grant admission. |
 | No App result after installation, or a missing upload | Open the affected pull request. Select its Archfit run for the **current head**. Select **Re-run all jobs**. If GitHub no longer permits a rerun, push a new commit to the branch. |
-| Waiting for an owner | Open the request named in the App check. Do not change the policy on the feature branch to make the check pass. |
+| [Waiting for an owner](https://github.com/coupling-dev/archfit/blob/main/docs/user-guide.md#statuses) | Open the request named in the App check. Do not change the policy on the feature branch to make the check pass. |
 
 ## Outputs
 
