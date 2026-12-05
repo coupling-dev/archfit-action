@@ -1,5 +1,12 @@
 # Changelog
 
+## v0.10.5
+
+- Pin engine `v0.10.5` by its published digest for each platform.
+- Refresh the conformance fixtures from the released image.
+- Describe the standalone job on the setup pull request in the documentation (pull request 25).
+- The Action inputs and the upload envelope are unchanged.
+
 ## v0.10.4
 
 - Pin engine `v0.10.4` by its published digest for each platform.

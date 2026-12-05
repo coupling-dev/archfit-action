@@ -22,8 +22,8 @@
     "differs": true,
     "target": "refs/remotes/origin/main"
   },
-  "base": "9c02dd711307ceaae36fd402e7450b27684ca02f",
-  "head": "00bf903c2ead876378ba93d43e5070fe9735a0f4",
-  "date": "2026-12-01",
-  "engine": "0.10.4"
+  "base": "ed4da41f4076b18572484d7e8e00f671e567cbd2",
+  "head": "4220957ae085e847e2b3609dc51a6be075efb614",
+  "date": "2026-12-05",
+  "engine": "0.10.5"
 }

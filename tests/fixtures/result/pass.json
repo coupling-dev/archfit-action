@@ -10,8 +10,8 @@
     "protected": false,
     "differs": false
   },
-  "base": "055410b45e0b9d9a10cc8ae2e0bf99969c359c2b",
-  "head": "dc7a23b232d8ee7549bc4acf0db3673c6d265f4f",
-  "date": "2026-12-01",
-  "engine": "0.10.4"
+  "base": "43182831aa5fa2d6fbef2ae83720ba92718b5534",
+  "head": "d10e3a7a81d9a9e49e9eddab5716c2a7527b0f82",
+  "date": "2026-12-05",
+  "engine": "0.10.5"
 }
