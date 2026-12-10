@@ -310,7 +310,7 @@ write_summary() {
 resolve_revisions
 assert_no_credentials
 if ! select_policy; then
-	notice "no $POLICY at $target_branch ($target_sha) or in this change; there is no policy to check with. Run archfit init and merge its pull request first."
+	notice "no $POLICY at $target_branch ($target_sha) or in this change; there is no policy to check with. Run archfit setup, review the files, then run archfit setup --publish and merge its pull request first."
 	write_facts
 	exit 0
 fi

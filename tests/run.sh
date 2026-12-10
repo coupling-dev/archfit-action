@@ -498,7 +498,7 @@ run_action "$no_policy"
 expect_eq "the action succeeds" 0 "$action_rc"
 expect_eq "no engine run" 0 "$(engine_calls)"
 expect_eq "no upload" 0 "$(requests upload)"
-expect "the notice names archfit init" log_has "Run archfit init"
+expect "the notice names archfit setup" log_has "Run archfit setup"
 expect_eq "no payload" "" "$(out payload-file)"
 
 begin "standalone without a policy: fails without a verdict or upload"
