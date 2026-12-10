@@ -16,7 +16,7 @@ The job succeeds on `pass`. It fails on `fail` and on `unknown`. The job summary
 If the pull request adds no policy, the job logs a notice, writes no job summary, and fails.
 For the policy that each change uses, see [Policy used by the check](architecture.md#policy-used-by-the-check).
 
-See the [Engine result guide](https://github.com/coupling-dev/archfit/blob/main/docs/user-guide.md#read-the-result) for result fields and the [App guide](https://github.com/coupling-dev/archfit-app/blob/main/docs/user-guide.md#pull-request-and-comment) for GitHub check states.
+For what each status means, see [Statuses](https://github.com/coupling-dev/archfit/blob/main/docs/user-guide.md#statuses) in the Engine guide. See the [Engine result guide](https://github.com/coupling-dev/archfit/blob/main/docs/user-guide.md#read-the-result) for result fields and the [App guide](https://github.com/coupling-dev/archfit-app/blob/main/docs/user-guide.md#pull-request-and-comment) for GitHub check states.
 
 ## Fork pull requests
 

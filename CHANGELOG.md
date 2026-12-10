@@ -1,5 +1,13 @@
 # Changelog
 
+## Unreleased
+
+- Correct the missing-policy notice. It now names `archfit setup --publish` instead of `archfit init`.
+- Document the standalone check that needs no App account, and the `id-token` permission, in `docs/workflow.md`.
+- Add the tagline and a role line to the documentation, and align the `action.yml` description.
+- Link the App guide for the install sequence and the Engine guide for status meanings.
+- The Action inputs and the upload envelope are unchanged.
+
 ## v0.10.5
 
 - Pin engine `v0.10.5` by its published digest for each platform.

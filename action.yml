@@ -1,5 +1,5 @@
 name: archfit
-description: Run the pinned archfit engine image on this change and send its result to the archfit GitHub App
+description: Architecture drift, caught at the pull request. Runs the Archfit check in CI; can upload to the App.
 author: coupling-dev
 branding:
   icon: git-branch
