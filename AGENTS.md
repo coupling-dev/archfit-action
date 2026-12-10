@@ -20,6 +20,9 @@ Use the [documentation index](docs/README.md) for workflow configuration, inputs
 - `tests/engine-smoke.sh` — the real pinned image (CI only; needs docker)
 - `tests/fixtures/result/` — results the pinned engine emitted (the docker shim replays them),
   hash-pinned in `tests/fixtures/SOURCE.md`
+- `docs/assets/` — figures rendered by the engine figure kit (`scripts/eval/docs/figures/system.mjs`
+  with focus `'action'`, and `status.mjs`), light and dark. Do not edit them by hand: render them
+  again from the engine, and copy the `desc` of each figure into its `alt` text.
 
 ## Invariants
 
