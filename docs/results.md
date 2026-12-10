@@ -5,6 +5,13 @@
 | No endpoint | Read the Actions job. Only `pass` makes the job succeed. |
 | With an endpoint | Read `archfit/gate` from the App on the current commit. The job summary shows the check result on the runner and the upload status, when available. For a fork pull request, see [Fork pull requests](#fork-pull-requests). |
 
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/status-dark.svg">
+    <img src="assets/status-light.svg" alt="Four statuses. pass, exit 0: the change adds nothing that a rule forbids, so you merge as usual. fail, exit 1: the change adds an error, or an exception expired, so you fix it or ask an owner. unknown, exit 2: there is no verdict because of the base, the policy, a tool, or an import, and it is not a pass, so you do what next: says. waiting, only in the Archfit App in required mode: an open request covers each error, so you wait for the owner. In advisory mode, archfit/gate reports on each pull request and no ruleset requires it. In required mode, a branch ruleset blocks the merge until the status is pass." width="900">
+  </picture>
+</p>
+
 Download `archfit-result` from the Actions run to read the Engine record when one exists.
 If the change deletes the policy, the result is `unknown`.
 If neither side has a policy, there is no verdict. A standalone job fails. A job with an endpoint can finish without an upload.
@@ -16,7 +23,7 @@ The job succeeds on `pass`. It fails on `fail` and on `unknown`. The job summary
 If the pull request adds no policy, the job logs a notice, writes no job summary, and fails.
 For the policy that each change uses, see [Policy used by the check](architecture.md#policy-used-by-the-check).
 
-See the [Engine result guide](https://github.com/coupling-dev/archfit/blob/main/docs/user-guide.md#read-the-result) for result fields and the [App guide](https://github.com/coupling-dev/archfit-app/blob/main/docs/user-guide.md#pull-request-and-comment) for GitHub check states.
+For what each status means, see [Statuses](https://github.com/coupling-dev/archfit/blob/main/docs/user-guide.md#statuses) in the Engine guide. See the [Engine result guide](https://github.com/coupling-dev/archfit/blob/main/docs/user-guide.md#read-the-result) for result fields and the [App guide](https://github.com/coupling-dev/archfit-app/blob/main/docs/user-guide.md#pull-request-and-comment) for GitHub check states.
 
 ## Fork pull requests
 
