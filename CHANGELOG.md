@@ -6,6 +6,7 @@
 - Document the standalone check that needs no App account, and the `id-token` permission, in `docs/workflow.md`.
 - Add the tagline and a role line to the documentation, and align the `action.yml` description.
 - Link the App guide for the install sequence and the Engine guide for status meanings.
+- The beta notice that the Action prints when the App sends no message links to the beta application form, not to a GitHub issue (pull request 29).
 - Replace the README Mermaid chart with the system figure that the three repositories share, and add the status figure to `docs/results.md`.
 - The Action inputs and the upload envelope are unchanged.
 

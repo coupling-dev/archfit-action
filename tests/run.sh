@@ -883,7 +883,7 @@ for message in absent X; do
 	expect_eq "the action succeeds" 0 "$action_rc"
 	expect "beta notice" log_has "::notice::"
 	line=$message
-	if [[ $message == absent ]]; then line="Archfit is in a closed beta. Ask for access: https://github.com/coupling-dev/archfit/issues/new?template=beta-access.yml"; fi
+	if [[ $message == absent ]]; then line="Archfit is in a closed beta. Ask for access: https://forms.gle/wCQtKz6TjSKTkidBA"; fi
 	expected_summary="archfit: the App did not receive this result: this account is not admitted to the Archfit beta yet.
 $line"
 	expect_eq "exact beta summary" "$expected_summary" "$(sed -n '/^archfit: the App did not receive this result:/,$p' "$GITHUB_STEP_SUMMARY")"
