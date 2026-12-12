@@ -23,7 +23,7 @@ readonly MAX_ATTEMPTS=5
 readonly RETRY_BUDGET_SECONDS=300
 readonly RETRY_AFTER_CAP_SECONDS=120
 readonly APP_NOT_INSTALLED=not_installed
-readonly APP_BETA_ACCESS_URL="https://github.com/coupling-dev/archfit/issues/new?template=beta-access.yml"
+readonly APP_BETA_ACCESS_URL="https://forms.gle/wCQtKz6TjSKTkidBA"
 
 facts=${ARCHFIT_FACTS:?}
 endpoint=${ARCHFIT_ENDPOINT:-}
